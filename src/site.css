@@ -293,3 +293,4 @@ html.chaos .hero-title,html.chaos .world-title,html.chaos .party-title{animation
 @media (pointer:coarse) and (max-width:719px){.hero{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
 .mt-chip.is-compact{left:auto;right:16px;transform:none;padding:12px;animation:none}
 .mt-chip.is-compact .mt-label{display:none}
+.pf-screen iframe{background:#000}
