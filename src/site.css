@@ -274,7 +274,15 @@ html.chaos .hero-title,html.chaos .world-title,html.chaos .party-title{animation
 .pf-device::before{content:"";display:block;width:52px;height:8px;margin:0 auto 10px;background:var(--ink)}
 .pf-screen{position:relative;aspect-ratio:9/16;background:#000;overflow:hidden}
 .pf-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pf-feature{margin:0;display:grid;gap:12px;justify-items:center}
+.pf-tv{width:100%;padding:12px 12px 22px;background:var(--plum);border:4px solid var(--gold);box-shadow:7px 7px 0 #000,inset 0 0 0 4px var(--ink);transform:perspective(1200px) rotateY(calc(var(--tx,0) * 6deg)) rotateX(calc(var(--ty,0) * -5deg));position:relative}
+.pf-tv::after{content:"";position:absolute;left:50%;bottom:6px;width:40px;height:6px;margin-left:-20px;background:var(--lav)}
+.pf-tv-screen{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.pf-tv-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pf-cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 18px}
+.pf-client{font-size:19px;color:var(--lav)}
 @media (min-width:1000px){
+  .pf-feature{width:min(100%,960px);justify-self:center}
   .pf{gap:48px;padding:clamp(100px,12vh,140px) var(--gut)}
   .pf-title{font-size:clamp(48px,5vw,80px)}
   .pf-sub{font-size:17px}
