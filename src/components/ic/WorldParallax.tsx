@@ -55,7 +55,7 @@ export function WorldParallax() {
   }, []);
 
   return (
-    <section id="the-gioi" ref={ref} className="world" aria-labelledby="world-title">
+    <section id="world" ref={ref} className="world" aria-labelledby="world-title">
       <div className="world-layer world-sky" data-depth="0.15">
         <img className="px" src="/assets/sky.webp" alt="" />
       </div>
@@ -65,7 +65,7 @@ export function WorldParallax() {
         ))}
       </div>
       <div className="world-layer world-isl" data-depth="0.55">
-        <img className="px" src="/assets/islands.webp" alt="Ba hòn đảo bay mang những thành phố pixel" />
+        <img className="px" src="/assets/islands.webp" alt="Three floating islands carrying pixel cities" />
       </div>
       <div className="world-layer world-fg" data-depth="1">
         <img className="px" src="/assets/fg.webp" alt="" />
@@ -77,10 +77,10 @@ export function WorldParallax() {
           with imagination.
         </h2>
         <p className="world-sub">
-          Thế giới này mọc ra từ đúng một chấm sáng lúc nãy. Mỗi brief mang tới một ý tưởng mới, và mỗi ý tưởng xứng đáng có thế giới của riêng nó.
+          This whole world grew out of that one dot from earlier. Every brief brings a new idea, and every idea deserves a world of its own.
         </p>
-        <a href="#party" className="world-link">
-          <span>Gặp người xây</span>
+        <a href="#team" className="world-link">
+          <span>Meet the builders</span>
           <span className="world-link-track" aria-hidden="true">
             <i />
           </span>

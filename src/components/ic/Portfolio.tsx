@@ -16,7 +16,7 @@ const FEATURE: Video = {
   platform: "YouTube",
   url: "https://www.youtube.com/watch?v=gas7IWiCnQ4",
   player: yt("gas7IWiCnQ4"),
-  title: "Video cho khách hàng Ahamove trên YouTube",
+  title: "Ahamove film on YouTube",
   client: "Ahamove",
 };
 
@@ -25,34 +25,34 @@ const VIDEOS: Video[] = [
     platform: "TikTok",
     url: "https://www.tiktok.com/@meatdeli_official/video/7715797162692447496",
     player: tt("7715797162692447496"),
-    title: "Video cho khách hàng MEATDeli trên TikTok",
+    title: "MEATDeli video on TikTok",
     client: "MEATDeli",
   },
   {
     platform: "Facebook",
     url: "https://www.facebook.com/reel/940864034936903",
     player: fb("https://www.facebook.com/reel/940864034936903"),
-    title: "Reel portfolio của team Innovation Content trên Facebook",
+    title: "Innovation Content team reel on Facebook",
   },
   {
     platform: "Facebook",
     url: "https://www.facebook.com/reel/1198405309020921",
     player: fb("https://www.facebook.com/reel/1198405309020921"),
-    title: "Reel portfolio thứ hai của team Innovation Content trên Facebook",
+    title: "Second Innovation Content team reel on Facebook",
   },
 ];
 
 export function Portfolio() {
   return (
-    <section id="portfolio" className="pf" aria-labelledby="pf-title">
+    <section id="work" className="pf" aria-labelledby="pf-title">
       <div className="pf-copy">
         <h2 id="pf-title" className="pf-title">
-          Những thế giới
+          Worlds
           <br />
-          tụi mình đã xây
+          we've built
         </h2>
         <p className="pf-sub">
-          Mỗi video bắt đầu từ một ý tưởng. Bấm play để xem ngay tại đây.<span className="pf-swipe"> Vuốt ngang để sang video tiếp theo.</span>
+          Every one of these started as a single idea. Hit play to watch right here.<span className="pf-swipe"> Swipe for the next one.</span>
         </p>
       </div>
       <figure className="pf-feature">
@@ -69,14 +69,14 @@ export function Portfolio() {
           </div>
         </div>
         <figcaption className="pf-cap">
-          <span className="pf-client pxl">Khách hàng: {FEATURE.client}</span>
+          <span className="pf-client pxl">Client: {FEATURE.client}</span>
           <a className="pf-link" href={FEATURE.url} target="_blank" rel="noopener noreferrer">
             <span className="pf-link-play" aria-hidden="true" />
-            <span>Xem trên YouTube</span>
+            <span>Watch on YouTube</span>
           </a>
         </figcaption>
       </figure>
-      <ul className="pf-reel" aria-label="Video portfolio">
+      <ul className="pf-reel" aria-label="Portfolio videos">
         {VIDEOS.map((v) => (
           <li key={v.url} className="pf-item">
             <div className="pf-device">
@@ -90,10 +90,10 @@ export function Portfolio() {
                 />
               </div>
             </div>
-            {v.client && <span className="pf-client pxl">Khách hàng: {v.client}</span>}
+            {v.client && <span className="pf-client pxl">Client: {v.client}</span>}
             <a className="pf-link" href={v.url} target="_blank" rel="noopener noreferrer">
               <span className="pf-link-play" aria-hidden="true" />
-              <span>Xem trên {v.platform}</span>
+              <span>Watch on {v.platform}</span>
             </a>
           </li>
         ))}

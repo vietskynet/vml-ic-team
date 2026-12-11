@@ -5,6 +5,14 @@ import { getMotionState, initMotion, onMotionState, requestMotion, stopMotion, t
 export function MotionToggle() {
   const [st, setSt] = useState<MotionState>("unsupported");
   const [showOn, setShowOn] = useState(false);
+  const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setCompact(window.scrollY > window.innerHeight * 0.6);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const off = onMotionState((s) => {
@@ -24,16 +32,21 @@ export function MotionToggle() {
 
   if (st === "needs-permission") {
     return (
-      <button type="button" className="mt-chip" onClick={() => void requestMotion()}>
+      <button
+        type="button"
+        className={`mt-chip${compact ? " is-compact" : ""}`}
+        onClick={() => void requestMotion()}
+        aria-label="Turn on shake effects"
+      >
         <span className="mt-phone" aria-hidden="true" />
-        <span>Bật hiệu ứng lắc máy</span>
+        <span className="mt-label">Turn on shake effects</span>
       </button>
     );
   }
   if (st === "denied" && showOn) {
     return (
       <p className="mt-chip is-note" role="status">
-        Chưa có quyền cảm biến. Mở lại trang để thử lần nữa.
+        No sensor access yet. Reload the page to try again.
       </p>
     );
   }
@@ -41,7 +54,7 @@ export function MotionToggle() {
     return (
       <p className="mt-chip is-on" role="status">
         <span className="mt-phone is-shaking" aria-hidden="true" />
-        <span>Đã bật. Nghiêng hoặc lắc máy thử xem.</span>
+        <span>On. Tilt or shake your phone.</span>
       </p>
     );
   }

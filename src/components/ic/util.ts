@@ -3,5 +3,5 @@ export function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 export function fmt(n: number): string {
-  return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }

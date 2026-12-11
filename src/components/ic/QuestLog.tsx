@@ -1,22 +1,22 @@
 const QUESTS = [
-  { icon: "brain", title: "Generative A.I", state: "Đang chơi", tone: "live", body: "Trọng tâm nghiên cứu và phát triển hiện tại: công cụ nhanh nhất để đưa một ý tưởng từ trong đầu ra màn hình." },
-  { icon: "controller", title: "Vibe Coding", state: "Sắp mở khóa", tone: "locked", body: "Hướng mở rộng tiếp theo: từ ý tưởng tới một sản phẩm chạy được. Trang bạn đang xem là một bản chơi thử." },
-  { icon: "clapper", title: "Dự án chuyên sâu A.I", state: "Luôn bật", tone: "on", body: "Một creative team độc lập, nhận những dự án đòi hỏi chuyên môn sâu về A.I." },
-  { icon: "wizardhat", title: "Hỗ trợ các team khác", state: "Gọi là có", tone: "on", body: "Tư vấn chuyên môn khi team bạn có ý tưởng nhưng chưa biết dùng A.I để xây nó thế nào." },
+  { icon: "brain", title: "Generative A.I", state: "In progress", tone: "live", body: "Our current R&D focus: the fastest way to get an idea out of someone's head and onto a screen." },
+  { icon: "controller", title: "Vibe Coding", state: "Unlocking soon", tone: "locked", body: "Next on the skill tree: going from idea to a product that actually runs. This site is a demo build." },
+  { icon: "clapper", title: "Deep A.I projects", state: "Always on", tone: "on", body: "An independent creative team taking on projects that need serious A.I expertise." },
+  { icon: "wizardhat", title: "Backup for other teams", state: "On call", tone: "on", body: "Expert advice when your team has the idea but not yet the A.I know-how to build it." },
 ];
 
 export function QuestLog() {
   return (
-    <section id="nhiem-vu" className="quest" aria-labelledby="quest-title">
+    <section id="mission" className="quest" aria-labelledby="quest-title">
       <figure className="quest-art">
-        <img src="/assets/portal.webp" alt="Cổng pixel phát sáng giữa thung lũng pha lê tím" className="px" />
+        <img src="/assets/portal.webp" alt="A glowing pixel portal in a purple crystal valley" className="px" />
         <span className="quest-corner tl" aria-hidden="true" />
         <span className="quest-corner br" aria-hidden="true" />
       </figure>
       <div className="quest-body">
-        <h2 id="quest-title" className="quest-title">Tụi mình ra đời để xây những thế giới bạn tưởng tượng được</h2>
+        <h2 id="quest-title" className="quest-title">We exist to build the worlds you can imagine</h2>
         <p className="quest-intro">
-          Innovation Content, hay team A.I, đi tìm những format và cách kể chuyện mới hơn, hiện đại hơn, để không ý tưởng nào phải dừng lại ở dạng một chấm sáng. Bảng nhiệm vụ hiện tại:
+          Innovation Content, a.k.a. the A.I team, hunts for newer, sharper formats and ways to tell stories, so no idea stays stuck as a lonely dot. Current quest log:
         </p>
         <ul className="quest-list">
           {QUESTS.map((q) => (

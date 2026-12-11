@@ -126,25 +126,25 @@ export function DotHero() {
     <section id="top" className="hero" aria-labelledby="hero-title">
       <canvas ref={ref} className="hero-canvas" aria-hidden="true" />
       <div className="hero-copy">
-        <p className="hero-kicker pxl">VML Việt Nam · Team Innovation Content</p>
+        <p className="hero-kicker pxl">VML Vietnam · Innovation Content team</p>
         <h1 id="hero-title" className="hero-title">
-          Mọi thế giới bắt đầu từ <span className="hero-one">một ý tưởng.</span>
+          Every world starts with <span className="hero-one">one idea.</span>
         </h1>
         <p className="hero-sub">
-          Chấm sáng kia là một ý tưởng. Còn nhỏ, chưa ai hiểu nó là gì. Tụi mình ở đây để biến nó thành cả một thế giới.
+          That glowing dot is an idea. Tiny, unexplained, slightly suspicious. We're here to turn it into an entire world.
         </p>
         <div className="hero-actions">
           <button type="button" className="hero-dup" onClick={() => burstRef.current()}>
             <span className="hero-dup-key pxl" aria-hidden="true">+1</span>
-            <span>Thả một ý tưởng</span>
+            <span>Drop an idea</span>
           </button>
           <p className="hero-count pxl" aria-live="polite">
-            Ý tưởng đã thả: <strong>{fmt(count)}</strong>
+            Ideas dropped: <strong>{fmt(count)}</strong>
           </p>
         </div>
       </div>
-      <p className="hero-hint pxl" aria-hidden="true">chạm hoặc di chuột để dẫn ý tưởng</p>
-      <p className="hero-hint-m pxl" aria-hidden="true">Chạm, nghiêng hoặc lắc máy thử xem</p>
+      <p className="hero-hint pxl" aria-hidden="true">move the mouse to steer the idea</p>
+      <p className="hero-hint-m pxl" aria-hidden="true">Tap, tilt or shake your phone</p>
     </section>
   );
 }

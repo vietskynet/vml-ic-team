@@ -5,10 +5,10 @@ import { tilt } from "./motion";
 const GW = 96, GH = 54, TOTAL = GW * GH;
 
 const STAGES = [
-  { at: 0, n: "1", t: "Một ý tưởng", d: "Một chấm sáng. Nhỏ tới mức chỉ người nghĩ ra nó mới thấy." },
-  { at: 0.3, n: "16", t: "Một câu chuyện", d: "Ý tưởng được kể thành lời. Người thứ hai bắt đầu thấy nó." },
-  { at: 0.6, n: "512", t: "Một bản phác", d: "Ý tưởng có hình, có nhịp, có khung. Cả team cùng nhìn thấy." },
-  { at: 0.88, n: fmt(TOTAL), t: "Một thế giới", d: "Đủ chi tiết để người khác bước vào. Ý tưởng giờ đã là thế giới." },
+  { at: 0, n: "1", t: "An idea", d: "A single spark, so small only the person who had it can see it." },
+  { at: 0.3, n: "16", t: "A story", d: "The idea gets put into words. Now a second person can see it too." },
+  { at: 0.6, n: "512", t: "A sketch", d: "It gets shape, rhythm and frames. The whole team can see it now." },
+  { at: 0.88, n: fmt(TOTAL), t: "A world", d: "Detailed enough for other people to walk into. The idea is a world now." },
 ];
 
 function rng(seed: number) {
@@ -130,17 +130,17 @@ export function PixelMultiply() {
   }, []);
 
   return (
-    <section id="khoi-tao" ref={secRef} className="mult" aria-labelledby="mult-title">
+    <section id="idea" ref={secRef} className="mult" aria-labelledby="mult-title">
       <div className="mult-stick">
         <canvas ref={cvRef} className="mult-canvas" aria-hidden="true" />
         <div className="mult-shade" aria-hidden="true" />
         <div className="mult-num" aria-live="off">
           <span className="mult-num-val">{fmt(count)}</span>
-          <span className="mult-num-lbl pxl">chi tiết mọc ra từ 1 ý tưởng</span>
+          <span className="mult-num-lbl pxl">details grown from 1 idea</span>
         </div>
         <div className="mult-panel">
-          <h2 id="mult-title" className="mult-title">Một ý tưởng lớn lên thế nào</h2>
-          <p className="mult-note">Mỗi ô vuông là một chi tiết sinh ra từ ý tưởng ban đầu. Cuộn để xem nó lớn.</p>
+          <h2 id="mult-title" className="mult-title">How an idea grows</h2>
+          <p className="mult-note">Each square is one detail born from the original idea. Scroll to watch it grow.</p>
           <ol className="mult-steps">
             {STAGES.map((s, i) => (
               <li key={s.t} className={i === stage ? "is-on" : i < stage ? "is-done" : ""}>

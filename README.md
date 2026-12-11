@@ -1,9 +1,10 @@
-# Innovation Content · VML Việt Nam
+# Innovation Content · VML Vietnam
 
-Website giới thiệu team Innovation Content (team A.I). Câu chuyện: mọi thế giới bắt đầu từ một ý tưởng.
+Site for the Innovation Content team (the A.I team). Story: every world starts with one idea.
 
-- Chạy thử trên máy: `npm install` rồi `npm run dev`
-- Build: `npm run build` (ra thư mục `dist`)
-- Netlify đọc cấu hình từ `netlify.toml`; mỗi lần đẩy lên nhánh `main` sẽ tự build và cập nhật site.
+- Run locally: `npm install`, then `npm run dev`
+- Build: `npm run build` (outputs `dist`)
+- Netlify reads `netlify.toml`; every push to `main` rebuilds and publishes the site.
 
-Hình pixel tạo bằng Higgsfield. Ảnh team nằm ở `public/assets/team/`; muốn đổi ảnh chỉ cần thay file cùng tên.
+Pixel art was generated with Higgsfield. Team photos live in `public/assets/team/`; replace a file with one of the same name to swap a photo.
+Portfolio videos are listed at the top of `src/components/ic/Portfolio.tsx`.

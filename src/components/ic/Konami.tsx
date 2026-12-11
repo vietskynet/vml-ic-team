@@ -57,7 +57,7 @@ export function Konami() {
       <canvas ref={ref} className="rain" aria-hidden="true" />
       {on && (
         <div className="toast" role="status">
-          Chế độ hỗn loạn: BẬT. Đây là team A.I lúc 6 giờ chiều thứ Sáu.
+          Chaos mode: ON. This is the A.I team at 6 p.m. on a Friday.
         </div>
       )}
     </>

@@ -3,24 +3,24 @@ import { PixelPortrait } from "./PixelPortrait";
 
 const PARTY = [
   {
-    key: "ziku", name: "Ziku", role: "Team Lead", cls: "Trưởng party", lv: 99, icon: "crown",
-    stats: [["Tầm nhìn", 98], ["Gánh team", 99], ["Duyệt idea lúc 2h sáng", 95], ["Kiên nhẫn chờ render", 64]] as [string, number][],
-    skill: "Biến brief mơ hồ thành nhiệm vụ có deadline, rồi kéo cả party về đích.",
+    key: "ziku", name: "Ziku", role: "Team Lead", cls: "Party Leader", lv: 99, icon: "crown",
+    stats: [["Vision", 98], ["Carrying the team", 99], ["Approving ideas at 2 a.m.", 95], ["Patience while rendering", 64]] as [string, number][],
+    skill: "Turns a fuzzy brief into a quest with a deadline, then drags the whole party across the finish line.",
   },
   {
-    key: "thuan", name: "Thuần", role: "A.I Director", cls: "Đạo diễn máy", lv: 97, icon: "megaphone",
-    stats: [["Cảm khung hình", 97], ["Điều khiển seed", 94], ["Phát hiện tay 6 ngón", 99], ["Ngủ đủ giấc", 31]] as [string, number][],
-    skill: "Bắt A.I diễn đúng vai, từ cú máy đầu tiên tới cú cắt cuối cùng.",
+    key: "thuan", name: "Thuần", role: "A.I Director", cls: "Machine Whisperer", lv: 97, icon: "megaphone",
+    stats: [["Eye for framing", 97], ["Seed control", 94], ["Spotting six-fingered hands", 99], ["Hours of sleep", 31]] as [string, number][],
+    skill: "Gets the A.I to stay in character, from the first shot to the final cut.",
   },
   {
-    key: "nguyen", name: "Nguyên", role: "Jr. Art Director · A.I Prompter", cls: "Phù thủy prompt", lv: 94, icon: "wand",
-    stats: [["Sức mạnh thần chú", 96], ["Mắt thẩm mỹ", 92], ["Thử 50 biến thể", 98], ["Viết prompt ngắn", 12]] as [string, number][],
-    skill: "Một câu thần chú ra mười phong cách. Câu thần chú đó dài khoảng 400 chữ.",
+    key: "nguyen", name: "Nguyên", role: "Jr. Art Director · A.I Prompter", cls: "Prompt Wizard", lv: 94, icon: "wand",
+    stats: [["Spell power", 96], ["Taste", 92], ["Trying 50 variations", 98], ["Writing short prompts", 12]] as [string, number][],
+    skill: "One spell, ten styles. The spell is roughly 400 words long.",
   },
   {
-    key: "tuanh", name: "Tú Anh", role: "Copywriter", cls: "Công chúa trái múi giờ", lv: 95, icon: "pen",
-    stats: [["Chữ nghĩa", 98], ["Headline sát thương", 95], ["Đọc insight", 93], ["Giờ giấc ổn định", 8]] as [string, number][],
-    skill: "Viết chữ cho người đọc, viết prompt cho máy hiểu. Gửi file lúc múi giờ của mình còn sáng.",
+    key: "tuanh", name: "Tú Anh", role: "Copywriter", cls: "Off-Timezone Princess", lv: 95, icon: "pen",
+    stats: [["Wordsmithing", 98], ["Headline damage", 95], ["Insight reading", 93], ["Regular sleep schedule", 8]] as [string, number][],
+    skill: "Writes copy for humans and prompts for machines. Files arrive on her own time zone.",
   },
 ];
 
@@ -89,7 +89,7 @@ export function PartySelect() {
 
   useEffect(() => {
     if (first.current) { first.current = false; return; }
-    const full = `${PARTY[sel].name} đã vào party. Kỹ năng đặc biệt: ${PARTY[sel].skill}`;
+    const full = `${PARTY[sel].name} joined the party. Special skill: ${PARTY[sel].skill}`;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setTyped(full); return; }
     let i = 0;
     setTyped("");
@@ -102,14 +102,14 @@ export function PartySelect() {
   }, [sel]);
 
   return (
-    <section id="party" ref={secRef} className="party" aria-labelledby="party-title">
+    <section id="team" ref={secRef} className="party" aria-labelledby="party-title">
       <div className="party-head">
-        <p className="party-kicker pxl">Những người xây thế giới</p>
-        <h2 id="party-title" className="party-title">Chọn nhân vật</h2>
-        <p className="party-sub">Bốn người, bốn kiểu tưởng tượng. Vuốt hoặc chạm vào thẻ để xem chỉ số, hoặc lắc máy để quay số. Ảnh thật, chỉ số hơi phóng đại.</p>
+        <p className="party-kicker pxl">The world builders</p>
+        <h2 id="party-title" className="party-title">Choose your character</h2>
+        <p className="party-sub">Four people, four kinds of imagination. Swipe or tap a card to see the stats, or shake your phone to spin. Real photos, slightly inflated stats.</p>
       </div>
 
-      <div ref={gridRef} className="party-grid" role="tablist" aria-label="Thành viên team">
+      <div ref={gridRef} className="party-grid" role="tablist" aria-label="Team members">
         {PARTY.map((p, i) => {
           const on = i === sel;
           return (
@@ -126,7 +126,7 @@ export function PartySelect() {
               <span className="card-arrow" aria-hidden="true" />
               <span className="card-lv pxl">Lv.{p.lv}</span>
               <span className="card-photo">
-                <PixelPortrait src={`/assets/team/${p.key}.jpg`} alt={`Chân dung ${p.name}`} sharp={on} />
+                <PixelPortrait src={`/assets/team/${p.key}.jpg`} alt={`Portrait of ${p.name}`} sharp={on} />
               </span>
               <span className="card-id">
                 <img src={`/assets/icons/${p.icon}.png`} alt="" width={40} height={40} className="px" />

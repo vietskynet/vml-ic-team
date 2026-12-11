@@ -1,15 +1,15 @@
 const LINKS: [string, string][] = [
-  ["#khoi-tao", "Ý tưởng"],
-  ["#the-gioi", "Thế giới"],
-  ["#nhiem-vu", "Sứ mệnh"],
-  ["#portfolio", "Video"],
-  ["#party", "Team"],
+  ["#idea", "Idea"],
+  ["#world", "World"],
+  ["#mission", "Mission"],
+  ["#work", "Work"],
+  ["#team", "Team"],
 ];
 
 export function Nav() {
   return (
     <header className="nav">
-      <a href="#top" className="nav-logo" aria-label="Innovation Content, về đầu trang">
+      <a href="#top" className="nav-logo" aria-label="Innovation Content, back to top">
         <img className="px" src="/assets/logo.png" alt="" width={36} height={36} />
         <span>
           Innovation
@@ -17,7 +17,7 @@ export function Nav() {
           Content
         </span>
       </a>
-      <nav className="nav-links" aria-label="Các phần của trang">
+      <nav className="nav-links" aria-label="Page sections">
         {LINKS.map(([href, label]) => (
           <a key={href} href={href} className="nav-link">
             {label}

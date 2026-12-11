@@ -1,4 +1,4 @@
-/* Innovation Content: "Mọi thế giới bắt đầu từ một ý tưởng". Mobile first. Purple 16-bit world, one gold accent (the idea). */
+/* Innovation Content: "Every world starts with one idea". Mobile first. Purple 16-bit world, one gold accent (the idea). */
 :root{--ink:#120a24;--ink2:#1b0f36;--plum:#2a1550;--violet:#5b34b0;--lav:#b9a3ff;--mist:#efe9ff;--soft:#d6ccf7;--gold:#ffd84d;--display:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;--pixel:"VT323",ui-monospace,monospace;--gut:clamp(18px,5vw,72px);--nav-h:60px}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--ink);color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -291,3 +291,5 @@ html.chaos .hero-title,html.chaos .world-title,html.chaos .party-title{animation
   .pf-item:nth-child(2){margin-top:72px}
 }
 @media (pointer:coarse) and (max-width:719px){.hero{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
+.mt-chip.is-compact{left:auto;right:16px;transform:none;padding:12px;animation:none}
+.mt-chip.is-compact .mt-label{display:none}
