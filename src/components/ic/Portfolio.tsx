@@ -25,8 +25,8 @@ const VIDEOS: Video[] = [
     platform: "TikTok",
     url: "https://www.tiktok.com/@meatdeli_official/video/7715797162692447496",
     player: tt("7715797162692447496"),
-    title: "Video cho khách hàng Meat Deli trên TikTok",
-    client: "Meat Deli",
+    title: "Video cho khách hàng MEATDeli trên TikTok",
+    client: "MEATDeli",
   },
   {
     platform: "Facebook",
