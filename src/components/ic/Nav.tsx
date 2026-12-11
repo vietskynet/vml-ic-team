@@ -2,6 +2,7 @@ const LINKS: [string, string][] = [
   ["#khoi-tao", "Ý tưởng"],
   ["#the-gioi", "Thế giới"],
   ["#nhiem-vu", "Sứ mệnh"],
+  ["#portfolio", "Video"],
   ["#party", "Team"],
 ];
 

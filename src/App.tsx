@@ -7,6 +7,8 @@ import { WorldParallax } from "./components/ic/WorldParallax";
 import { QuestLog } from "./components/ic/QuestLog";
 import { PartySelect } from "./components/ic/PartySelect";
 import { Outro } from "./components/ic/Outro";
+import { MotionToggle } from "./components/ic/MotionToggle";
+import { Portfolio } from "./components/ic/Portfolio";
 
 export function App() {
   return (
@@ -14,11 +16,13 @@ export function App() {
       <CursorTrail />
       <Konami />
       <Nav />
+      <MotionToggle />
       <main>
         <DotHero />
         <PixelMultiply />
         <WorldParallax />
         <QuestLog />
+        <Portfolio />
         <PartySelect />
       </main>
       <Outro />

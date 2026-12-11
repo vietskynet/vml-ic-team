@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { fmt, prefersReducedMotion } from "./util";
+import { tilt } from "./motion";
 
 const GW = 96, GH = 54, TOTAL = GW * GH;
 
@@ -31,7 +32,7 @@ export function PixelMultiply() {
     if (!ctx) return;
     const rm = prefersReducedMotion();
     const L = Math.log2(TOTAL);
-    let W = 0, H = 0, raf = 0, prog = rm ? 1 : 0, shown = -1, ready = false;
+    let W = 0, H = 0, raf = 0, prog = rm ? 1 : 0, shown = -1, ready = false, jit = 0;
     let cols: string[] = [];
     const order: number[] = [];
 
@@ -71,7 +72,9 @@ export function PixelMultiply() {
       ctx.fillStyle = "#120a24";
       ctx.fillRect(0, 0, W, H);
       const cell = Math.max(W / GW, H / GH);
-      const ox = (W - cell * GW) / 2, oy = (H - cell * GH) / 2;
+      const ox = (W - cell * GW) / 2 + tilt.x * cell * 3, oy = (H - cell * GH) / 2 + tilt.y * cell * 3;
+      jit *= 0.93;
+      const J = jit * cell * 4;
       const p = prog * 1.04;
       const n = Math.max(1, Math.min(TOTAL, Math.floor(Math.pow(2, p * L))));
       if (ready) {
@@ -85,7 +88,8 @@ export function PixelMultiply() {
           const par = order[k >> 1];
           const tx = ox + (idx % GW) * cell, ty = oy + Math.floor(idx / GW) * cell;
           const px = ox + (par % GW) * cell, py = oy + Math.floor(par / GW) * cell;
-          const x = px + (tx - px) * e, y = py + (ty - py) * e;
+          const jx = J ? Math.sin(k * 12.9898 + jit * 40) * J : 0, jy = J ? Math.cos(k * 78.233 + jit * 40) * J : 0;
+          const x = px + (tx - px) * e + jx, y = py + (ty - py) * e + jy;
           const sz = cell * grow * (0.4 + 0.6 * e);
           ctx.fillStyle = goldMix && k % 3 === 0 ? "#ffd84d" : goldMix ? "#b9a3ff" : cols[idx];
           ctx.fillRect(Math.floor(x + cell / 2 - sz / 2), Math.floor(y + cell / 2 - sz / 2), Math.ceil(sz) + 0.5, Math.ceil(sz) + 0.5);
@@ -110,11 +114,17 @@ export function PixelMultiply() {
     };
 
     resize();
+    const onShake = (ev: Event) => {
+      const r = sec.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) jit = Math.max(jit, 0.6 + ((ev as CustomEvent).detail?.power ?? 0.5));
+    };
     window.addEventListener("resize", resize);
+    window.addEventListener("ic:shake", onShake);
     if (!rm) loop();
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
+      window.removeEventListener("ic:shake", onShake);
       img.onload = null;
     };
   }, []);

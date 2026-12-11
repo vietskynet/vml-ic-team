@@ -29,6 +29,8 @@ export function PartySelect() {
   const [typed, setTyped] = useState(PARTY[0].skill);
   const secRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
+  const selRef = useRef(0);
+  selRef.current = sel;
   const first = useRef(true);
   const m = PARTY[sel];
 
@@ -41,8 +43,26 @@ export function PartySelect() {
       if (e.key === "ArrowRight") { setSel((s) => (s + 1) % PARTY.length); e.preventDefault(); }
       if (e.key === "ArrowLeft") { setSel((s) => (s + PARTY.length - 1) % PARTY.length); e.preventDefault(); }
     };
+    const onShake = () => {
+      const sec = secRef.current;
+      if (!sec) return;
+      const r = sec.getBoundingClientRect();
+      if (r.top > window.innerHeight * 0.7 || r.bottom < window.innerHeight * 0.3) return;
+      const cur = selRef.current;
+      const next = (cur + 1 + Math.floor(Math.random() * (PARTY.length - 1))) % PARTY.length;
+      setSel(next);
+      const g = gridRef.current;
+      const card = g?.children[next] as HTMLElement | undefined;
+      if (card && g && g.scrollWidth > g.clientWidth + 4) {
+        g.scrollTo({ left: card.offsetLeft - (g.clientWidth - card.offsetWidth) / 2, behavior: "smooth" });
+      }
+    };
     window.addEventListener("keydown", key);
-    return () => window.removeEventListener("keydown", key);
+    window.addEventListener("ic:shake", onShake);
+    return () => {
+      window.removeEventListener("keydown", key);
+      window.removeEventListener("ic:shake", onShake);
+    };
   }, []);
 
   useEffect(() => {
@@ -86,7 +106,7 @@ export function PartySelect() {
       <div className="party-head">
         <p className="party-kicker pxl">Những người xây thế giới</p>
         <h2 id="party-title" className="party-title">Chọn nhân vật</h2>
-        <p className="party-sub">Bốn người, bốn kiểu tưởng tượng. Vuốt hoặc chạm vào thẻ để xem chỉ số. Ảnh thật, chỉ số hơi phóng đại.</p>
+        <p className="party-sub">Bốn người, bốn kiểu tưởng tượng. Vuốt hoặc chạm vào thẻ để xem chỉ số, hoặc lắc máy để quay số. Ảnh thật, chỉ số hơi phóng đại.</p>
       </div>
 
       <div ref={gridRef} className="party-grid" role="tablist" aria-label="Thành viên team">

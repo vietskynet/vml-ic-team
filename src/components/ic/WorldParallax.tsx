@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "./util";
+import { tilt } from "./motion";
 
 const STARS = Array.from({ length: 34 }, (_, i) => ({
   left: (i * 37.7) % 100,
@@ -25,9 +26,10 @@ export function WorldParallax() {
     const loop = () => {
       const r = sec.getBoundingClientRect();
       if (r.bottom > 0 && r.top < window.innerHeight) {
+        if (tilt.active) { mx = tilt.x * 0.6; my = tilt.y * 0.6; }
         cx += (mx - cx) * 0.06; cy += (my - cy) * 0.06;
         const sp = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
-        const k = window.innerWidth < 720 ? 0.5 : 1;
+        const k = tilt.active ? 1 : window.innerWidth < 720 ? 0.5 : 1;
         for (const el of layers) {
           const d = Number(el.dataset.depth);
           el.style.transform = `translate3d(${(-cx * d * 70 * k).toFixed(1)}px, ${(-cy * d * 36 * k + sp * d * 140 * k).toFixed(1)}px, 0)`;
@@ -35,9 +37,21 @@ export function WorldParallax() {
       }
       raf = requestAnimationFrame(loop);
     };
+    const onShake = () => {
+      const r = sec.getBoundingClientRect();
+      if (r.top > window.innerHeight || r.bottom < 0) return;
+      sec.classList.remove("is-quake");
+      void sec.offsetWidth;
+      sec.classList.add("is-quake");
+    };
     window.addEventListener("pointermove", move);
+    window.addEventListener("ic:shake", onShake);
     loop();
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("pointermove", move); };
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("ic:shake", onShake);
+    };
   }, []);
 
   return (

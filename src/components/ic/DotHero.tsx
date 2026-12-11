@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { fmt, prefersReducedMotion } from "./util";
+import { tilt } from "./motion";
 
 type Dot = { hx: number; hy: number; x: number; y: number; vx: number; vy: number };
 type Spark = { x: number; y: number; vx: number; vy: number; life: number; gold: boolean };
@@ -40,6 +41,10 @@ export function DotHero() {
       const h = home();
       let tx = h.x, ty = h.y;
       if (now - lastInput < 2500) { tx = m.x; ty = m.y; }
+      else if (tilt.active) {
+        tx = h.x + tilt.x * W * 0.42;
+        ty = h.y + tilt.y * H * 0.28;
+      }
       else if (!rm) {
         const t = now / 1000;
         tx = h.x + Math.sin(t * 0.7) * Math.min(W * 0.22, 160);
@@ -98,8 +103,13 @@ export function DotHero() {
     };
     const onDown = (e: PointerEvent) => { const p = toLocal(e); burstRef.current(p.x, p.y); };
 
+    const onShake = () => {
+      const r = c.getBoundingClientRect();
+      if (r.bottom > window.innerHeight * 0.3 && r.top < window.innerHeight * 0.5) burstRef.current();
+    };
     resize();
     window.addEventListener("resize", resize);
+    window.addEventListener("ic:shake", onShake);
     c.addEventListener("pointerdown", onDown);
     if (rm) draw(0);
     else { window.addEventListener("pointermove", onMove, { passive: true }); raf = requestAnimationFrame(loop); }
@@ -107,6 +117,7 @@ export function DotHero() {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("ic:shake", onShake);
       c.removeEventListener("pointerdown", onDown);
     };
   }, []);
@@ -133,6 +144,7 @@ export function DotHero() {
         </div>
       </div>
       <p className="hero-hint pxl" aria-hidden="true">chạm hoặc di chuột để dẫn ý tưởng</p>
+      <p className="hero-hint-m pxl" aria-hidden="true">Chạm, nghiêng hoặc lắc máy thử xem</p>
     </section>
   );
 }
